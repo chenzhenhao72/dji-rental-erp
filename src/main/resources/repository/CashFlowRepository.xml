@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dji.repository.CashFlowRepository">
+
+    <select id="findPage" resultType="com.dji.common.vo.CashFlowVo">
+        SELECT
+        cf.id, cf.type, cf.amount, cf.occur_time, cf.description,
+        cf.pay_method, cf.bill_no, cf.bank_info,
+        cf.create_user, cf.create_time, cf.modify_user, cf.modify_time,
+        cf.delete_status, cf.history_source_site AS historySourceSite, cf.history_source_table AS historySourceTable,
+        cf.history_source_id AS historySourceId, cf.history_import_batch_id AS historyImportBatchId,
+        cf.history_source_hash AS historySourceHash,
+        u.name AS createUserName
+        FROM cash_flow cf
+        LEFT JOIN sys_user u ON cf.create_user = u.id
+        WHERE cf.delete_status = 0
+        <if test="dto.historySource == 'LEGACY'">
+            AND cf.history_source_site IS NOT NULL
+        </if>
+        <if test="dto.historySource == 'LOCAL'">
+            AND cf.history_source_site IS NULL
+        </if>
+        <if test="dto.reportOnly">
+            AND NOT EXISTS (SELECT 1 FROM payroll_payment proof WHERE proof.cash_flow_id = cf.id AND proof.delete_status = 0)
+        </if>
+        <if test="dto.type != null">
+            AND cf.type = #{dto.type}
+        </if>
+        <if test="dto.startDate != null">
+            AND cf.occur_time &gt;= #{dto.startDate}
+        </if>
+        <if test="dto.endDate != null">
+            <bind name="endExclusive" value="dto.endDate.plusDays(1)" />
+            AND cf.occur_time &lt; #{endExclusive}
+        </if>
+        <if test="dto.keyword != null and dto.keyword != ''">
+            AND cf.description LIKE CONCAT('%', #{dto.keyword}, '%')
+        </if>
+        <if test="dto.createUser != null">
+            AND cf.create_user = #{dto.createUser}
+        </if>
+        order by cf.create_time DESC
+    </select>
+</mapper>

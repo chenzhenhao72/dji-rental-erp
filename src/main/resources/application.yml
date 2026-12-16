@@ -1,0 +1,109 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/rental?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: rental
+    password: ${DB_PASSWORD}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 110MB
+mybatis-plus:
+  mapper-locations: classpath:repository/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleteStatus
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+jwt:
+  secret: ${JWT_SECRET}
+  expireTime: 1440
+integration:
+  credentials-key: ${INTEGRATION_CREDENTIALS_KEY}
+app:
+  domain: ${APP_DOMAIN:localhost:5173}
+  scheme: ${APP_SCHEME:http}
+  base-url: ${app.scheme}://${app.domain}
+cors:
+  allowed-origins:
+    - ${app.base-url}
+auth:
+  captcha:
+    enabled: ${AUTH_CAPTCHA_ENABLED:true}
+  cookie:
+    secure: ${AUTH_COOKIE_SECURE:false}
+rental:
+  return-consignee: ${RETURN_CONSIGNEE:}
+  return-phone: ${RETURN_PHONE:}
+  return-address: ${RETURN_ADDRESS:}
+erp:
+  background-tasks:
+    enabled: ${ERP_BACKGROUND_TASKS_ENABLED:false}
+storage:
+  provider: ${STORAGE_PROVIDER:disabled}
+  r2:
+    account-id: ${R2_ACCOUNT_ID:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    bucket: ${R2_BUCKET:}
+    endpoint: ${R2_ENDPOINT:}
+    public-base-url: ${R2_PUBLIC_BASE_URL:}
+    region: auto
+  oss:
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    secret-access-key: ${OSS_SECRET_ACCESS_KEY:}
+    bucket: ${OSS_BUCKET:}
+    endpoint: ${OSS_ENDPOINT:}
+    public-base-url: ${OSS_PUBLIC_BASE_URL:}
+sf:
+  client-code: ${SF_CLIENT_CODE:}
+  sandbox-url: https://sfapi-sbox.sf-express.com/std/service
+  prod-url: https://bspgw.sf-express.com/std/service
+  sandbox-checkword: ${SF_SANDBOX_CHECKWORD:}
+  prod-checkword: ${SF_PROD_CHECKWORD:}
+  shipment-enabled: false
+  shipment-sandbox: true
+  fee-sync:
+    enabled: false
+    sandbox: true
+xianyu:
+  app-key: ${XIANYU_APP_KEY:}
+  app-secret: ${XIANYU_APP_SECRET:}
+  ingest-key: ${XIANYU_INGEST_KEY:}
+  seller-session-refresh-key: ${XIANYU_SELLER_SESSION_REFRESH_KEY:}
+  ingest-require-signature: true
+  ingest-poll-enabled: false
+  seller:
+    enabled: false
+    sync-enabled: false
+    keep-alive-enabled: false
+niuniu:
+  sync-enabled: false
+  risk-sync-enabled: false
+xianguanjia:
+  enabled: false
+  sync-enabled: false
+jd:
+  import-key: ${JD_IMPORT_KEY:}
+  official-api:
+    enabled: false
+logistics:
+  auto-poll:
+    enabled: false
+    auto-deliver-enabled: false
+order:
+  cancelled-cleanup:
+    enabled: false
+knife4j:
+  production: true

@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+logs/
+.idea/
+.DS_Store
+target/
+node_modules/
+dist/
+.vite-cache/
+application-local.*
+integrations.env
